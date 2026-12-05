@@ -97,6 +97,15 @@ final class ServerList
 
 
 	/**
+	 * Returns true if this server is on the unfiltered list.
+	 */
+	bool contains(in char[] address)
+	{
+		return (address in ipHash_) !is null;
+	}
+
+
+	/**
 	 * Return a server from the filtered list.
 	 *
 	 * Complexity is O(1).

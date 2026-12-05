@@ -1,5 +1,8 @@
 Work in progress
 ----------------
+- Change: If "Refresh all" is interrupted by "Check for new", the remaining
+          servers will be queried as "already known" servers instead of just
+          being left out until the next "Refresh all".
 - Fix: Favorite column did not come first when upgrading from an older
        version.
 

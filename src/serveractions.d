@@ -411,7 +411,7 @@ void checkForNewServers()
 			string address = sd.server[ServerColumn.ADDRESS];
 			if (address in addresses) {
 				addresses.remove(address);
-				if (!matchGame(&sd, game))
+				if (!serverList.contains(address) || !matchGame(&sd, game))
 					addresses2.add(address);
 			}
 			else if (!sd.persistent) {
