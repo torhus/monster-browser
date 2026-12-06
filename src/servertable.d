@@ -409,7 +409,8 @@ final class ServerTable
 		int itemCount = table_.getItemCount();
 		assert(itemCount == serverList_.filteredLength || itemCount == 0);
 		statusBar.setDefaultStatus(cast(uint)serverList_.totalLength,
-		                         itemCount, 0, countHumanPlayers(serverList_));
+		                              itemCount, table_.getSelectionCount(),
+		                                countHumanPlayers(serverList_));
 
 		if (resetToolTip)
 			statusBar.setToolTipText(serverList_.master.name);
@@ -526,6 +527,7 @@ private:
 						}
 					}
 					setPlayersAndCvars(indices);
+					updateStatusBar();
 				}
 			}
 		}
@@ -1038,6 +1040,7 @@ private:
 				indices ~= cast(int)i;
 			}
 			setPlayersAndCvars(indices);
+			updateStatusBar();
 		}
 	}
 

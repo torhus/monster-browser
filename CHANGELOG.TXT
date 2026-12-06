@@ -1,5 +1,6 @@
 Work in progress
 ----------------
+- New: Show number of selected servers in status bar.
 - Change: If "Refresh all" is interrupted by "Check for new", the remaining
           servers will be queried as "already known" servers instead of just
           being left out until the next "Refresh all".

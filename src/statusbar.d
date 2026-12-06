@@ -69,7 +69,7 @@ final class StatusBar : Composite
 	}
 
 	void setDefaultStatus(uint totalServers, uint shownServers,
-	                                            uint noReply, uint humans)  ///
+	                                 uint selected, uint humans)  ///
 	{
 		if (isDisposed())
 			return;
@@ -82,6 +82,9 @@ final class StatusBar : Composite
 			s = text(shownServers, " of ", totalServers, " servers");
 		else
 			s = text(shownServers, " servers");
+
+		if (selected > 1)
+			s = text(s, ", ", selected, " selected");
 
 		serverLabel_.setText(s);
 		playerLabel_.setText(text(humans, " human players"));
