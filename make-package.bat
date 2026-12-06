@@ -5,7 +5,7 @@
 @goto end
 :ok
 
-@set VERSION=10e
+@set VERSION=10f
 
 @set FILES=^
 CHANGELOG.TXT ^
