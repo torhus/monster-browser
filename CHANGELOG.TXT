@@ -1,3 +1,8 @@
+Work in progress
+----------------
+- Change: Operations on selected servers do not apply to servers that are
+          filtered out.
+
 v1.0f - 2026-12-06
 ------------------
 - New: Show number of selected servers in status bar.

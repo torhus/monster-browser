@@ -870,28 +870,19 @@ private:
 
 	void onCopyAddresses()
 	{
-		string[] addresses;
-		foreach (ip, v; selectedIps_)
-			addresses ~= ip;
-		if (addresses.length)
-			copyToClipboard(join(addresses, newline));
+		if (table_.getSelectionCount() > 0)
+			copyToClipboard(join(getFilteredSelection(), newline));
 	}
 
 	void onRefreshSelected()
 	{
-		string[] addresses;
-
-		if (selectedIps_.length == 0)
-			return;
-
-		foreach (ip, v; selectedIps_)
-			addresses ~= ip;
-		queryServers(addresses, true);
+		if (table_.getSelectionCount() > 0)
+			queryServers(getFilteredSelection(), true);
 	}
 
 	void onToggleFavorite(int index=-1)
 	{
-		if (index == -1 && selectedIps_.length == 0)
+		if (index == -1 && table_.getSelectionCount() <= 0)
 			return;
 
 		if (index >= 0) {
@@ -900,8 +891,7 @@ private:
 			setFavorites([address], !isFavorite(address));
 		}
 		else {
-			auto visible = selectedIps_.byKeyValue.filter!(x => x.value != -1)
-			                                    .map!(x => x.key).array;
+			string[] visible = getFilteredSelection();
 			setFavorites(visible, visible.count!isFavorite < visible.length);
 		}
 
@@ -916,18 +906,11 @@ private:
 
 	void onRemoveSelected()
 	{
-		MasterList master = serverList_.master;
-		string[] toRemove;
-
-		// find all servers that are both selected and not filtered out
-		foreach (ip, index; selectedIps_) {
-			if (index != -1)
-				toRemove ~= ip;
-		}
-
-		if (toRemove.length == 0)
+		if (table_.getSelectionCount() <= 0)
 			return;
 
+		MasterList master = serverList_.master;
+		string[] toRemove = getFilteredSelection();
 
 		synchronized (serverList_) synchronized (master) {
 			// ask user for confirmation
@@ -1054,6 +1037,13 @@ private:
 		else {
 			cvarTable.clear();
 		}
+	}
+
+	/// Returns the filtered selection as an array of IP addresses
+	string[] getFilteredSelection()
+	{
+		auto selection = table_.getSelection();
+		return selection.map!(x => x.getText(ServerColumn.ADDRESS)).array;
 	}
 
 	void loadIcons()
